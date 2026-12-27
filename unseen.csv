@@ -1,0 +1,7 @@
+sheet,expected,reason,booking_code,booking_city,issue_date,sha256
+25.pdf,match,same,HK212,Surat,15-12-2026,f269d6025fae9b6ef51241bc23a6f4935dec4261bf5e28b83bae9264115d822e
+26.pdf,review,cropped masthead,GD404,Vadodara,16-12-2026,7b7335ad612e0198ac06dda1b51f54fdfcf9dfe1049ed6908369760563e3d144
+27.pdf,review,invoice for this order,PM775,Rajkot,17-12-2026,3a84bb8074906cd4b202241ae3f40ac5df6e999c80b31e8f9d54451cc93dc6c2
+28.pdf,review,one digit,TD212,Mangaluru,18-12-2026,ceee8496af14de1a5a7cf838fabde8f3ab171cce28ebd76a99d287c32939b2bf
+29.pdf,review,second file copy,RC541,Thrissur,19-12-2026,f6338fabd4984fc1a9ad13260fb407e3901fe9ecad0e0de47ddc80fa6a7ab038
+30.pdf,match,same,SA337,Madurai,20-12-2026,fcdebffa5b3e44360c3cc5c022172d8a6689e192774077303e094e0a5f7c171e

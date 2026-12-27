@@ -1,0 +1,114 @@
+{
+  "workflow": "Find the masthead",
+  "ranAt": "2026-12-27T17:01:35.071Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "3 of 10 checks are marked for human review: Read each half separately: printed_city was read; Read each half separately: ordered_code matches Read each half separately: printed_code; Read each half separately: ordered_city matches Read each half separately: printed_city."
+    },
+    "rules": [
+      {
+        "id": "need6",
+        "label": "Read each half separately: masthead was read",
+        "status": "pass",
+        "detail": "Read each half separately: masthead was read: The Morning Leaf."
+      },
+      {
+        "id": "need0",
+        "label": "Read each half separately: ordered_code was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_code was read: MB843."
+      },
+      {
+        "id": "need1",
+        "label": "Read each half separately: ordered_city was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_city was read: Indore."
+      },
+      {
+        "id": "need2",
+        "label": "Read each half separately: ordered_date was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_date was read: 18-12-2026."
+      },
+      {
+        "id": "need3",
+        "label": "Read each half separately: printed_code was read",
+        "status": "pass",
+        "detail": "Read each half separately: printed_code was read: <heavy_blur></heavy_blur>."
+      },
+      {
+        "id": "need4",
+        "label": "Read each half separately: printed_city was read",
+        "status": "flag",
+        "detail": "Read each half separately: printed_city was not found on the page."
+      },
+      {
+        "id": "need5",
+        "label": "Read each half separately: printed_date was read",
+        "status": "pass",
+        "detail": "Read each half separately: printed_date was read: 18-12-2026."
+      },
+      {
+        "id": "checkcode",
+        "label": "Read each half separately: ordered_code matches Read each half separately: printed_code",
+        "status": "flag",
+        "detail": "Read each half separately: ordered_code is MB843 but Read each half separately: printed_code is <heavy_blur></heavy_blur>."
+      },
+      {
+        "id": "checkcity",
+        "label": "Read each half separately: ordered_city matches Read each half separately: printed_city",
+        "status": "flag",
+        "detail": "Read each half separately: printed_city was not read, so the two could not be compared."
+      },
+      {
+        "id": "checkdate",
+        "label": "Read each half separately: ordered_date matches Read each half separately: printed_date",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_date and Read each half separately: printed_date agree: 18-12-2026."
+      }
+    ],
+    "figures": []
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Order with press cutting",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read each half separately",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "ordered_code": "MB843",
+        "ordered_city": "Indore",
+        "ordered_date": "18-12-2026",
+        "printed_code": "<heavy_blur></heavy_blur>",
+        "printed_city": null,
+        "printed_date": "18-12-2026",
+        "masthead": "The Morning Leaf"
+      },
+      "text": "{\"ordered_code\": \"MB843\", \"ordered_city\": \"Indore\", \"ordered_date\": \"18-12-2026\", \"printed_code\": \"<heavy_blur></heavy_blur>\", \"printed_city\": null, \"printed_date\": \"18-12-2026\", \"masthead\": \"The Morning Leaf\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Check masthead, code, city and date",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

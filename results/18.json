@@ -1,0 +1,107 @@
+{
+  "workflow": "Did the ad run in the right city?",
+  "ranAt": "2026-12-27T16:54:13.768Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "1 of 9 checks are marked for human review: Read each half separately: ordered_date matches Read each half separately: printed_date."
+    },
+    "rules": [
+      {
+        "id": "need0",
+        "label": "Read each half separately: ordered_code was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_code was read: BK857."
+      },
+      {
+        "id": "need1",
+        "label": "Read each half separately: ordered_city was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_city was read: Mumbai."
+      },
+      {
+        "id": "need2",
+        "label": "Read each half separately: ordered_date was read",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_date was read: 20-12-2026."
+      },
+      {
+        "id": "need3",
+        "label": "Read each half separately: printed_code was read",
+        "status": "pass",
+        "detail": "Read each half separately: printed_code was read: BK857."
+      },
+      {
+        "id": "need4",
+        "label": "Read each half separately: printed_city was read",
+        "status": "pass",
+        "detail": "Read each half separately: printed_city was read: Mumbai."
+      },
+      {
+        "id": "need5",
+        "label": "Read each half separately: printed_date was read",
+        "status": "pass",
+        "detail": "Read each half separately: printed_date was read: 21-12-2026."
+      },
+      {
+        "id": "checkcode",
+        "label": "Read each half separately: ordered_code matches Read each half separately: printed_code",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_code and Read each half separately: printed_code agree: BK857."
+      },
+      {
+        "id": "checkcity",
+        "label": "Read each half separately: ordered_city matches Read each half separately: printed_city",
+        "status": "pass",
+        "detail": "Read each half separately: ordered_city and Read each half separately: printed_city agree: Mumbai."
+      },
+      {
+        "id": "checkdate",
+        "label": "Read each half separately: ordered_date matches Read each half separately: printed_date",
+        "status": "flag",
+        "detail": "Read each half separately: ordered_date is 20-12-2026 but Read each half separately: printed_date is 21-12-2026."
+      }
+    ],
+    "figures": []
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Order with press cutting",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read each half separately",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "ordered_code": "BK857",
+        "ordered_city": "Mumbai",
+        "ordered_date": "20-12-2026",
+        "printed_code": "BK857",
+        "printed_city": "Mumbai",
+        "printed_date": "21-12-2026"
+      },
+      "text": "{\"ordered_code\": \"BK857\", \"ordered_city\": \"Mumbai\", \"ordered_date\": \"20-12-2026\", \"printed_code\": \"BK857\", \"printed_city\": \"Mumbai\", \"printed_date\": \"21-12-2026\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Check code, edition and date",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

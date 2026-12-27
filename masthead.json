@@ -1,0 +1,175 @@
+{
+  "id": "otsrvmt",
+  "name": "Find the masthead",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Order with press cutting",
+      "after": [],
+      "type": "document",
+      "expected": "Release order and press cutting",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Proof sheet"
+    },
+    {
+      "id": "e1",
+      "title": "Read each half separately",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "ordered_code",
+          "kind": "str",
+          "hint": "ad code, letters and digits from release order only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "ordered_city",
+          "kind": "str",
+          "hint": "city edition, city name only from release order only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "ordered_date",
+          "kind": "str",
+          "hint": "issue date in DD-MM-YYYY from release order only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "printed_code",
+          "kind": "str",
+          "hint": "ad code, letters and digits from newspaper cutting only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "printed_city",
+          "kind": "str",
+          "hint": "city edition, city name only from newspaper cutting only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "printed_date",
+          "kind": "str",
+          "hint": "issue date in DD-MM-YYYY from newspaper cutting only. Leave blank if absent or unreadable."
+        },
+        {
+          "key": "masthead",
+          "kind": "str",
+          "hint": "Newspaper title printed in the masthead on the clipping. Leave blank for a second order, an invoice, or no clipping. Never use a business name, a form heading or a section label."
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Check masthead, code, city and date",
+      "after": [
+        "e1"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "need6",
+          "field": "e1.masthead",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need0",
+          "field": "e1.ordered_code",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need1",
+          "field": "e1.ordered_city",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need2",
+          "field": "e1.ordered_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need3",
+          "field": "e1.printed_code",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need4",
+          "field": "e1.printed_city",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "need5",
+          "field": "e1.printed_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "checkcode",
+          "field": "e1.ordered_code",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.printed_code",
+          "severity": "flag"
+        },
+        {
+          "id": "checkcity",
+          "field": "e1.ordered_city",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.printed_city",
+          "severity": "flag"
+        },
+        {
+          "id": "checkdate",
+          "field": "e1.ordered_date",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.printed_date",
+          "severity": "flag"
+        }
+      ],
+      "when": null
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Send flags, errors or missing results back for a full page. If the page carries multiple ads, check the advertiser by eye.",
+    "For each match, check the title against the booking and inspect placement, size and copy before billing."
+  ]
+}
