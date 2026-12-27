@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the masthead · Chuan Tian</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;color:#172e30;background:#f9f7f0}
+main{max-width:1090px;margin:auto;padding:22px}header,nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}header{border-bottom:2px solid;margin-bottom:18px;padding:0 0 10px;font-size:14px}
+b,th{font-weight:600}a{color:#016458;text-underline-offset:3px}h1{font:700 clamp(32px,4vw,51px)/1.1 Georgia,serif;margin:3px 0 10px;letter-spacing:-1.3px}
+h2{font:700 24px Georgia,serif;margin:14px 0 7px}p{margin:8px 0}small,footer{color:#516261;font-size:14px}
+article{display:grid;grid-template-columns:46% 1fr;gap:38px;margin:6px 0 18px}img{width:100%;display:block;box-shadow:0 2px 10px #172e301a;border:1px solid #cbc9c2}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-variant-numeric:tabular-nums}td,th{font-size:16px;padding:8px 4px;text-align:left;border-bottom:1px solid #cfcec4;vertical-align:top;overflow-wrap:anywhere}
+tr.warn td:last-child{color:#a23612;font-weight:bold}nav{justify-content:flex-start;margin:0 0 16px}select,button{font:inherit;background:#fffef9;color:inherit;padding:7px 10px;border:1px solid #7d877d;border-radius:4px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.3}section{min-width:0}figure{margin:0}label{font-size:14px}.review{color:#a23612}.match{color:#006250}
+footer{border-top:1px solid #172e30;padding:16px 0}#note{font:21px/1.4 Georgia,serif;min-height:78px}#when{font-size:13px;letter-spacing:1px;color:#536664}
+@media(max-width:765px){article{grid-template-columns:1fr;gap:15px}figure{order:2}main{padding:15px}td,th{font-size:14px}select{width:100%}#note{min-height:0}nav{gap:7px}}
+</style>
+<main>
+<header><b>Chuan Tian &nbsp; / &nbsp; Patram 1.5 &nbsp; · &nbsp; Track 1</b>
+<span><a href="demo.mp4">Watch the demo</a> &nbsp; <a href="report.pdf">Read the two pages</a> &nbsp; <a href="https://github.com/tianchuan2017/print-check">Files</a></span></header>
+<article>
+<figure><a id="original"><img id="scan" alt="Synthetic order with evidence supplied by the publisher"></a>
+<small>Open the original PDF. All 30 sheets are fictional.</small></figure>
+<section>
+<div id="when">SAVED PLAYGROUND RUNS</div>
+<h1>Find the masthead</h1>
+<nav><label for="pick">Sheet</label><select id="pick"></select>
+<button id="prev" aria-label="Previous sheet">←</button><button id="next" aria-label="Next sheet">→</button></nav>
+<p id="note" aria-live="polite">Reading the two saved Playground responses…</p>
+<table><thead><tr><th>Read by Patram</th><th>Order</th><th>Cutting</th></tr></thead><tbody id="values"></tbody></table>
+<table><thead><tr><th>Expected</th><th>Original</th><th>With masthead</th></tr></thead><tbody id="verdict"></tbody></table>
+<small>Raw exports &nbsp; <a id="before">Original</a> &nbsp; <a id="after">With masthead</a> &nbsp; <a href="runs.csv">All decisions</a></small>
+<h2>Try a fresh run</h2>
+<p>In <a href="https://playground.bharatgen.com/vision/studio/build">Playground</a>, import <a href="masthead.json" download>masthead.json</a>, open “Order with press cutting”, upload this <a id="sample" download>PDF</a> and select “Run it live”.</p>
+</section></article>
+<footer><span>30 synthetic sheets · 60 live runs · This page replays the saved decisions.</span><span>Review placement, copy and size by eye before billing.</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const notes={
+ 7:"Indore booked the ad. The page says Delhi. Both files have the right code and date.",
+ 16:"Patram returned a blur tag as the code. The presence check accepted that tag. Here the comparison caught it.",
+ 20:"The cutting says Nashik. Patram missed the city and sent the page for review. It got the decision right for a different reason.",
+ 22:"Both copies say Patna. Both say RM606. Look under “Newspaper cutting”. Someone filed the order twice.",
+ 23:"The right code is on the wrong ad. Look at the space for rent next to the kite repair notice.",
+ 26:"A neat crop removed the paper’s name. The ad, issue date and city all survived.",
+ 27:"This invoice has every number I asked for. I still need to see the newspaper.",
+ 29:"The publisher sent a file copy of the order. The original check let this through."
+}
+let active=0
+async function show(id) {
+ const n=Number(id),s=String(n).padStart(2,'0'),seq=++active
+ el('pick').value=s; el('prev').disabled=n===1;el('next').disabled=n===30
+ el('original').href=el('sample').href='checks/'+s+'.pdf'
+ el('scan').src='pages/'+s+'.jpg'
+ el('before').href='results/'+s+'.json';el('after').href='checked/'+s+'.json'
+ el('when').textContent=(n>24?'UNSEEN LAYOUT':'DEVELOPMENT')+'     /     '+s+' OF 30'
+ const [a,b]=await Promise.all(['before','after'].map(async k=>(await fetch(el(k).href)).json()))
+ if(seq!==active)return
+ const f=b.blocks[1].facts, expected=rows[n-1][2],reason=rows[n-1][3]
+ const decision=x=>x.decision.outcome.status==='approve'?'match':'review'
+ el('note').textContent=notes[n] || (expected==='match'?'This one checks out. I would still check the ad size, wording and position on the full page.':'This file needs a second look. The test sheet was marked for review before the run ('+reason+').')
+ el('values').replaceChildren();el('verdict').replaceChildren()
+ for(const [key,label] of [['code','Ad code'],['city','City edition'],['date','Issue date'],['masthead','Newspaper']]){
+   const r=el('values').insertRow()
+   const v=key==='masthead'?['—',f.masthead]:[f['ordered_'+key],f['printed_'+key]]
+   for(const x of [label,...v])r.insertCell().textContent=x===null?'Missing':x==='<heavy_blur></heavy_blur>'?'Blur tag':x
+   if(b.decision.rules.some(o=>o.status==='flag' && o.id===(key==='masthead'?'need6':'check'+key)))r.className='warn'
+ }
+ const line=el('verdict').insertRow()
+ for(const txt of [expected,decision(a),decision(b)]){const cell=line.insertCell();cell.className=txt;cell.textContent=txt[0].toUpperCase()+txt.slice(1)}
+}
+let rows
+async function start(){
+ rows=(await (await fetch('runs.csv')).text()).trim().split(/\r?\n/).slice(1).map(l=>l.split(','))
+ for(const r of rows) el('pick').add(new Option(r[1].slice(0,2)+'  ·  '+(r[3]==='same'?'clean copy':r[3]),r[1].slice(0,2)))
+ el('pick').onchange=()=>show(el('pick').value)
+ el('prev').onclick=()=>show(Number(el('pick').value)-1);el('next').onclick=()=>show(Number(el('pick').value)+1)
+ const n=Number(new URLSearchParams(location.search).get('sheet'))
+ await show(Number.isInteger(n)&&n>=1&&n<=30?n:22)
+}
+start().catch(()=>el('note').textContent='Open the saved results from the Files link above or try this page again.')
+</script></html>

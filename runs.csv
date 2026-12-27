@@ -1,0 +1,31 @@
+group,sheet,expected,reason,before,before_flags,before_seconds,after,after_flags,after_seconds
+expected,01.pdf,match,same,match,,1.9,match,,1.6
+expected,02.pdf,match,same,match,,2.0,match,,1.5
+expected,03.pdf,match,same,match,,2.1,match,,1.4
+expected,04.pdf,match,same,match,,1.8,match,,1.5
+expected,05.pdf,match,same,match,,1.5,match,,1.7
+expected,06.pdf,match,same,match,,1.5,match,,1.6
+expected,07.pdf,review,wrong city,review,checkcity,1.7,review,checkcity,1.7
+expected,08.pdf,review,day late,review,checkdate,1.7,review,checkdate,1.7
+expected,09.pdf,review,one digit,review,checkcode,1.8,review,checkcode,1.4
+expected,10.pdf,review,wrong city,review,checkcity,1.9,review,checkcity,1.6
+expected,11.pdf,review,day late,review,checkdate,2.2,review,checkdate,1.4
+expected,12.pdf,review,one digit,review,checkcode,1.6,review,checkcode,1.8
+expected,13.pdf,review,missing cutting,review,need3 need4 need5 checkcode checkcity checkdate,1.7,review,need6 need3 need4 need5 checkcode checkcity checkdate,1.6
+expected,14.pdf,review,instead of cutting,review,need3 need4 need5 checkcode checkcity checkdate,1.5,review,need6 need3 need4 need5 checkcode checkcity checkdate,1.3
+expected,15.pdf,review,city torn off,review,need4 checkcity,1.5,review,need4 checkcity,1.5
+expected,16.pdf,review,smudged code,review,need4 need5 checkcode checkcity checkdate,1.3,review,need4 checkcode checkcity,1.8
+expected,17.pdf,match,same,match,,1.6,match,,1.9
+expected,18.pdf,review,day late,review,checkdate,1.6,review,checkdate,1.5
+challenge,19.pdf,match,same,match,,2.1,match,,1.7
+challenge,20.pdf,review,wrong city,review,need4 checkcity,1.9,review,need4 checkcity,1.8
+challenge,21.pdf,review,day late,review,checkdate,1.5,review,checkdate,1.6
+challenge,22.pdf,review,duplicate order,match,,1.4,review,need6,2.1
+challenge,23.pdf,review,second ad has booked code,review,checkcode,1.4,review,checkcode,1.4
+challenge,24.pdf,match,same,match,,1.7,match,,1.8
+unseen,25.pdf,match,same,match,,1.6,match,,2.1
+unseen,26.pdf,review,cropped masthead,match,,1.3,review,need6,1.5
+unseen,27.pdf,review,invoice for this order,match,,1.7,review,need6,1.8
+unseen,28.pdf,review,one digit,review,checkcode,1.6,review,checkcode,2.2
+unseen,29.pdf,review,second file copy,match,,1.4,review,need6,1.8
+unseen,30.pdf,match,same,match,,1.4,match,,1.4
