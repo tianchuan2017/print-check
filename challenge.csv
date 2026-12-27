@@ -1,0 +1,7 @@
+sheet,expected,reason,booking_code,booking_city,issue_date,sha256
+19.pdf,match,same,RX491,Bengaluru,01-12-2026,e49c013d55c29f2a584c89b73d333c32f2c86f0304c016a2ba9f37c4179044fe
+20.pdf,review,wrong city,GL522,Pune,02-12-2026,b59bb2ac067ce0d481fb1692a9184bb6464010558bf2d6a9f277ce9f9508d8b6
+21.pdf,review,day late,RT870,Guwahati,03-12-2026,8dafaeb17dd4f768c75aa3e9b1549a949aa417b28270f26b961736c72028faff
+22.pdf,review,duplicate order,RM606,Patna,04-12-2026,bfc556ad3cccc29ad5075eb7c192a6a791d292edae454c94f8d6c7a70d469d05
+23.pdf,review,second ad has booked code,RA314,Shimla,05-12-2026,f15743599e8a2727a7727a9ba4d4c614c1ee443b604edad45d2c5fb3577ece13
+24.pdf,match,same,PJ631,Agra,06-12-2026,aebd6311e2e438232b49bfc0cad09c6a639aca766b97ed7a4cdff9092d904610
