@@ -29,3 +29,7 @@ Patram extracts the order and clipping separately in a single pass. Six presence
 * All documents, mastheads and ads are synthetic, in English, from three layouts. See the [Central Bureau of Communication manual, p. 3](https://cbcindia.gov.in/cbc/public/uploads/website_advisory/1727786797-1343-advisoryFile.pdf#page=3) for an example of why an ad desk needs to see the full page and a close-up. This independent desk check leaves the original evidence with the editor.
 
 Chuan Tian · Patram Innovision Hackathon · Track 1. AI assistance covered workflow design, examples, execution, code, video and writing. The MIT license covers the original code and examples. BharatGen retains its rights to its services and formats.
+
+## Next test
+
+How much of the newspaper title has to be visible before the check lets a clipping through? I'm seeking compute from [Modelsell](https://modelsell.com/) to test progressively cropped copies of the same page across vision models.
